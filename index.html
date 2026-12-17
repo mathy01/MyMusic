@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11131a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>MyMusic</title>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app">
+    <header class="topbar glass">
+      <div class="brand"><span class="brand-icon">♪</span><span>MyMusic</span></div>
+      <button id="addBtn" class="icon-btn" aria-label="Musik hinzufügen">＋</button>
+    </header>
+
+    <section class="welcome">
+      <p class="eyebrow">DEINE MUSIK. DEIN MOMENT.</p>
+      <h1>Deine Bibliothek</h1>
+      <p class="muted">Importiere deine Musik und höre sie auch offline.</p>
+    </section>
+
+    <section class="actions">
+      <label class="glass action-card">
+        <span class="action-icon">＋</span><span><b>Musik hinzufügen</b><small>MP3, M4A, WAV und mehr</small></span>
+        <input id="audioFiles" type="file" accept="audio/*" multiple hidden>
+      </label>
+      <label class="glass action-card">
+        <span class="action-icon">⇧</span><span><b>Spotify-Playlist importieren</b><small>CSV-Datei aus Spotify</small></span>
+        <input id="csvFile" type="file" accept=".csv,text/csv" hidden>
+      </label>
+    </section>
+
+    <section class="library">
+      <div class="section-head"><h2>Alle Titel</h2><span id="trackCount" class="count">0 Titel</span></div>
+      <div id="emptyState" class="glass empty">
+        <div class="empty-note">♫</div><b>Noch keine Musik</b>
+        <p>Füge Audiodateien hinzu. Sie werden auf diesem Gerät gespeichert und können danach offline abgespielt werden.</p>
+      </div>
+      <div id="trackList" class="track-list"></div>
+    </section>
+  </main>
+
+  <footer class="player glass" id="player">
+    <div class="now-playing">
+      <div class="cover">♫</div>
+      <div class="track-meta"><b id="nowTitle">Noch nichts ausgewählt</b><small id="nowArtist">Wähle einen Titel aus</small></div>
+    </div>
+    <div class="controls">
+      <button id="prevBtn" class="control-btn" aria-label="Vorheriger Titel">⏮</button>
+      <button id="playBtn" class="play-btn" aria-label="Abspielen">▶</button>
+      <button id="nextBtn" class="control-btn" aria-label="Nächster Titel">⏭</button>
+    </div>
+    <div class="progress-wrap">
+      <span id="currentTime">0:00</span><input id="progress" type="range" min="0" max="1000" value="0"><span id="duration">0:00</span>
+    </div>
+    <audio id="audio" preload="metadata"></audio>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
